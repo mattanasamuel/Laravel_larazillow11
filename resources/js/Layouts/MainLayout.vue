@@ -1,15 +1,30 @@
 <template>
-    <Link href="/">Main Page</Link>&nbsp;
-    <Link href="/show">Show Page</Link>&nbsp;
-    <div>the page with time {{ timer }}</div> <!-- mostro la variabile reattiva -->
+    <Link href="/">Listings</Link>&nbsp;
+    <Link href="/listing/create">New Listing</Link>&nbsp;
+    <div v-if="flashSuccess" class="success">
+        {{ flashSuccess }}
+    </div>
     <slot>Default value if content isn't provided</slot>
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3'
-import {ref} from 'vue'; //API con funzione base per creare uno stato reattivo
-const timer = ref(0) //variabile reattiva con valore iniziale
-setInterval(() => timer.value++, 1000)
+import {Link, usePage} from '@inertiajs/vue3'
+import {computed} from 'vue'
+const page = usePage();
+const flashSuccess = computed(
+    () => page.props.flash.success)
 </script>
+
+<style>
+    .success {
+        background-color: green;
+        color: white;
+    }
+
+    .error {
+        background-color: red;
+        color: white;
+    }
+</style>
 
 
