@@ -3,6 +3,9 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import MainLayout from "./Layouts/MainLayout.vue";
 
+import {ZiggyVue} from 'ziggy'; //alias definito in vite.config.js
+
+
 createInertiaApp({
     resolve: async (name) => {
         const pages = import.meta.glob('./Pages/**/*.vue');
@@ -13,6 +16,9 @@ createInertiaApp({
     setup({ el, App, props, plugin }) {
         createApp({ render: () => h(App, props) })
             .use(plugin)
+
+            .use(ZiggyVue)
+
             .mount(el)
     },
 });

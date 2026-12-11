@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite'
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
+
+import path from 'path';
 
 export default defineConfig({
     plugins: [
@@ -26,5 +29,11 @@ export default defineConfig({
                 },
             },
         }),
+        tailwindcss(),
     ],
+    resolve: {
+        alias: {
+            ziggy: path.resolve('vendor/tightenco/ziggy')
+        }
+    }
 });

@@ -1,8 +1,8 @@
 
 <template>
-    <span>
-        {{listing.city}} | {{listing.street}} | {{listing.street_nr}} | for {{listing.price}}$
-    </span>
+    <div>
+        {{listing.city}}, {{listing.street}} nr. {{listing.street_nr}}
+    </div>
 </template>
 
 <script setup>
