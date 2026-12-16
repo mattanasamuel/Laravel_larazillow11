@@ -24,11 +24,16 @@ class AuthController extends Controller
             ]);
         }
         $request->session()->regenerate();
-        return redirect('/listing'); //se alcune pagine necessitano dell'utente autenticato esse mostrano
+        return redirect('/listing');
+
+        //se alcune pagine necessitano dell'utente autenticato esse mostrano
         //la pagina di login, una volta effettuato l'accesso l'utente viene ridirezionato in automatico alla
         //pagina richiesta prima
+        //
+        // la richiesta get a /listing, ora contiene in sessione l'id utente
     }
     public function destroy(){
-        //sign out
+        Auth::logout();
+        return redirect('/');
     }
 }

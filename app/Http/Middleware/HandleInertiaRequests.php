@@ -34,17 +34,17 @@ class HandleInertiaRequests extends Middleware
      *
      * @return array<string, mixed>
      */
-    public function share(Request $request): array
+    public function share(Request $request): array //invia i props al frontend
     {
         return [
             ...parent::share($request),
             'flash' => [
                 'success' => $request->session()->get('success'),
             ],
-            'user' => $request->user() ? [
-                'id' => $request->user()->id,
-                'name' => $request->user()->name,
-                'email' => $request->user()->email,
+            'user' => Auth::user() ? [
+                'id' => $request->user()->id, //sono equivalenti
+                'name' => Auth::user()->name,
+                'email' => Auth::user()->email,
             ] : null,
         ];
     }
