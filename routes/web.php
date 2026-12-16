@@ -14,3 +14,6 @@ Route::get('/show', [IndexController::class, 'show']);
 
 Route::resource('listing', ListingController::class);
 
+Route::get('login', [AuthController::class, 'create'])->name('login');
+
+Route::get('login', [AuthController::class, 'create'])->name('login');

@@ -4,65 +4,49 @@
             <div class="col-span-2">
                 <label class="label">Beds</label>
                 <input v-model.number="form.beds" type="text" class="input" />
-                <div v-if="form.errors.beds" class="input-error">
-                    {{ form.errors.beds }}
-                </div>
+                <InputError :message="form.errors.beds" />
             </div>
 
             <div class="col-span-2">
                 <label class="label">Baths</label>
                 <input v-model.number="form.baths" type="text" class="input" />
-                <div v-if="form.errors.baths" class="input-error">
-                    {{ form.errors.baths }}
-                </div>
+                <InputError :message="form.errors.baths" />
             </div>
 
             <div class="col-span-2">
                 <label class="label">Area</label>
                 <input v-model="form.area" type="text" class="input" />
-                <div v-if="form.errors.area" class="input-error">
-                    {{ form.errors.area }}
-                </div>
+                <InputError :message="form.errors.area" />
             </div>
 
             <div class="col-span-4">
                 <label class="label">City</label>
                 <input v-model="form.city" type="text" class="input" />
-                <div v-if="form.errors.city" class="input-error">
-                    {{ form.errors.city }}
-                </div>
+                <InputError :message="form.errors.city" />
             </div>
 
             <div class="col-span-2">
                 <label class="label">Post Code</label>
                 <input v-model.number="form.code" type="text" class="input" />
-                <div v-if="form.errors.code" class="input-error">
-                    {{ form.errors.code }}
-                </div>
+                <InputError :message="form.errors.code" />
             </div>
 
             <div class="col-span-4">
                 <label class="label">Street</label>
                 <input v-model="form.street" type="text" class="input" />
-                <div v-if="form.errors.street" class="input-error">
-                    {{ form.errors.street }}
-                </div>
+                <InputError :message="form.errors.street" />
             </div>
 
             <div class="col-span-2">
                 <label class="label">Street Nr</label>
                 <input v-model.number="form.street_nr" type="text" class="input" />
-                <div v-if="form.errors.street_nr" class="input-error">
-                    {{ form.errors.street_nr }}
-                </div>
+                <InputError :message="form.errors.street_nr" />
             </div>
 
             <div class="col-span-6">
                 <label class="label">Price</label>
                 <input v-model.number="form.price" type="text" class="input" />
-                <div v-if="form.errors.price" class="input-error">
-                    {{ form.errors.price }}
-                </div>
+                <InputError :message="form.errors.price" />
             </div>
 
             <Link href="#" @click.prevent="create" class="btn-primary">Create</Link>
@@ -73,6 +57,7 @@
 <script setup>
 
 import {Link, router, useForm} from '@inertiajs/vue3'
+import InputError from "../../Components/UI/InputError.vue";
     const form = useForm({ //i dati sono reattivi solo se accedo tramite il loro oggetto
         beds: 0,
         baths: 0,

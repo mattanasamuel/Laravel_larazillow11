@@ -1,7 +1,7 @@
 <template>
     <div class="border border-gray-200 dark:border-gray-800 rounded-md p-4 shadow-sm dark:text-gray-300">
-        <div v-if="props.header" class="text-gray-500/50 font-medium">
-            {{props.header}}
+        <div v-if="$slots.header" class="text-gray-500/50 font-medium mb-1">
+            <slot name="header"/>
         </div>
         <slot/>
     </div>
