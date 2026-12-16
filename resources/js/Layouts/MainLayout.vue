@@ -8,8 +8,11 @@
                 <div class="text-xl text-indigo-600 dark:text-indigo-300 font-bold text-center">
                     <Link :href="route('listing.index')">LaraZillow</Link>
                 </div>
-                <div class="text-lg font-medium">
-                    <Link :href="route('listing.create')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium p-2 rounded-xl">New Listing</Link>
+                <div class="text-lg font-medium flex items-center gap-5">
+                    <div v-if="user" class="text-xl text-gray-500">{{user.name}}</div>
+                    <Link :href="route('listing.create')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 px-4 rounded-4xl">+</Link>
+                    <Link v-if="user" :href="route('logout')" method="post" class="btn-primary border-red-500 hover:bg-red-600 hover:text-white cursor-auto">Logout</Link>
+                    <Link v-else :href="route('login')" class="btn-primary border-indigo-600">Login</Link>
                 </div>
             </nav>
         </div>
@@ -27,6 +30,8 @@ import FlashMessage from "../Components/UI/FlashMessage.vue";
 const page = usePage();
 const flashSuccess = computed(
     () => page.props.flash.success)
+
+const user = computed(() => page.props.user);
 </script>
 
 
