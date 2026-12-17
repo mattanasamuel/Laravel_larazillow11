@@ -29,8 +29,8 @@ const { monthlyPayment } = useMonthlyPayment(
             </Link>
         </div>
         <div class="flex flex-col gap-2">
-            <Link :href="route('listing.edit', listing.id)" class="button border-2 border-blue-600 rounded-2xl py-1 px-3 text-center">Edit</Link>
-            <Link :href="route('listing.destroy', listing.id)" class="button border-2 border-red-600 rounded-2xl py-1 px-3 text-center" method="delete">Delete</Link>
+            <Link :href="route('listing.edit', listing.id)" class="button border-2 border-blue-600 rounded-2xl py-1 px-3 text-center hover:bg-blue-900">Edit</Link>
+            <Link :href="route('listing.destroy', listing.id)" class="button border-2 border-red-600 rounded-2xl py-1 px-3 text-center hover:bg-red-900" method="delete">Delete</Link>
         </div>
     </Box>
 </template>

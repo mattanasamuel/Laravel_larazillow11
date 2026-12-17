@@ -11,12 +11,26 @@ Route::get('/', function () {
 }); */
 
 Route::get('/', [IndexController::class, 'index']);
+
+Route::get('/logout', [IndexController::class, 'index']);
+
 Route::get('/show', [IndexController::class, 'show']);
 
-Route::resource('listing', ListingController::class);
+Route::resource('listing', ListingController::class)->only(['create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware('auth');
 
-Route::get('login', [AuthController::class, 'create'])->name('login');
+Route::resource('listing', ListingController::class)->except(['create', 'store', 'edit', 'update', 'destroy']);
 
-Route::post('login', [AuthController::class, 'store'])->name('login.store');
 
-Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
+
+Route::get('login', [AuthController::class, 'vwLogin'])->name('login.view');
+//il middleware auth ottiene l'url della post (cerca il nome login), ma poi fa una get, essendo lo stesso url
+//solo con un metodo diverso, funziona ugualmente
+
+Route::post('login', [AuthController::class, 'login'])->name('login');
+
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('register', [AuthController::class, 'vwRegister'])->name('register.view');
+
+Route::post('register', [AuthController::class, 'register'])->name('register');

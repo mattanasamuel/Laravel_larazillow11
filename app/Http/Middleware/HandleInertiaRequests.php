@@ -39,13 +39,19 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'flash' => [
-                'success' => $request->session()->get('success'),
-            ],
+                'id' => $request->session()->has('message') ? uniqid() : null, //genero un id casuale basandomi sul timestamp
+                'message' => $request->session()->has('message') ? $request->session()->get('message') : null,
+                'type' => $request->session()->has('type') ? $request->session()->get('type') : null,
+
+
+                //'loggedOut' => $request->session()->get('loggedOut'),
+                //'sessExpired' => $request->session()->get('message'),
+            ], //dati passati con with => dati flash temporanei salvati nella sessione
             'user' => Auth::user() ? [
                 'id' => $request->user()->id, //sono equivalenti
                 'name' => Auth::user()->name,
                 'email' => Auth::user()->email,
-            ] : null,
+            ] : null, //dato persistente nella sessione, viene eliminato solo dal logout
         ];
     }
 }

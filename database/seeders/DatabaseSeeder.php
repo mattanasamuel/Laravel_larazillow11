@@ -20,6 +20,12 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        Listing::factory(20)->create();
+        User::factory()->create([
+            'name' => 'Test2 User',
+            'email' => 'test2@example.com',
+        ]);
+        Listing::factory(20)->create([
+            'user_id' => 1
+        ]);
     }
 }

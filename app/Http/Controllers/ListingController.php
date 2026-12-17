@@ -32,7 +32,8 @@ class ListingController extends Controller
     {
         //dd($request->all());
         //Listing::create($request->all());
-        Listing::create([
+        ;
+        $request->user()->listings()->create([ //associo l'utente della richiesta
             ...$request->all(), //unpacking dell'array request nel nuovo array (array_merge function)
             ...$request->validate([
                 'beds' => 'required|integer|min:0|max:20',
@@ -47,7 +48,10 @@ class ListingController extends Controller
         ]);
         return redirect()
             ->route('listing.index')
-            ->with('success', 'Listing was created!');
+            ->with([
+                'message' => 'Listing was created!',
+                'type' => 'success'
+            ]);
     }
 
     /**
@@ -91,7 +95,10 @@ class ListingController extends Controller
         );
         return redirect()
             ->route('listing.index')
-            ->with('success', 'Listing was updated!');
+            ->with([
+                'message' => 'Listing was updated!',
+                'type' => 'success',
+                ]);
     }
 
     /**
@@ -99,8 +106,12 @@ class ListingController extends Controller
      */
     public function destroy(Listing $listing)
     {
+        $addr = $listing->street_nr . ' ' . $listing->street . ', ' . $listing->city;
         $listing->delete();
         return redirect()->back()
-            ->with('success', 'listing was deleted!');
+            ->with([
+                'message' => 'Listing at ' . $addr . ' was deleted!',
+                'type' => 'warning',
+            ]);
     }
 }
