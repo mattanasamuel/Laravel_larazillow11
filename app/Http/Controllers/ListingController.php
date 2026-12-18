@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Listing;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ListingController extends Controller
 {
@@ -59,6 +61,12 @@ class ListingController extends Controller
      */
     public function show(Listing $listing)
     {
+
+        if(Auth::user()->cannot('view', $listing))
+            abort(403);
+
+        Gate::authorize('view', Listing::class);
+
         return inertia('Listing/Show',[
             //'listings' => Listing::find($id)
             'listing' => $listing
@@ -70,6 +78,7 @@ class ListingController extends Controller
      */
     public function edit(Listing $listing)
     {
+        Gate::authorize('update', $listing);
         return inertia('Listing/Edit',[
             //'listings' => Listing::find($id)
             'listing' => $listing
@@ -81,6 +90,7 @@ class ListingController extends Controller
      */
     public function update(Request $request, Listing $listing)
     {
+        Gate::authorize('update', $listing);
         $listing->update( //aggiorna un model esistente
             $request->validate([
                 'beds' => 'required|integer|min:0|max:20',
@@ -106,6 +116,7 @@ class ListingController extends Controller
      */
     public function destroy(Listing $listing)
     {
+        Gate::authorize('delete', $listing);
         $addr = $listing->street_nr . ' ' . $listing->street . ', ' . $listing->city;
         $listing->delete();
         return redirect()->back()

@@ -13,7 +13,7 @@ class ListingPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,7 +21,7 @@ class ListingPolicy
      */
     public function view(User $user, Listing $listing): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -29,7 +29,7 @@ class ListingPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -37,7 +37,8 @@ class ListingPolicy
      */
     public function update(User $user, Listing $listing): bool
     {
-        return false;
+        return $user->isOwner($listing) || $user->isAdmin();
+        //return false;
     }
 
     /**
@@ -45,7 +46,7 @@ class ListingPolicy
      */
     public function delete(User $user, Listing $listing): bool
     {
-        return false;
+        return $user->isOwner($listing) || $user->isAdmin();
     }
 
     /**
@@ -53,7 +54,7 @@ class ListingPolicy
      */
     public function restore(User $user, Listing $listing): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 
     /**
@@ -61,6 +62,7 @@ class ListingPolicy
      */
     public function forceDelete(User $user, Listing $listing): bool
     {
-        return false;
+
+        return $user->isAdmin();
     }
 }

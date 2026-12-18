@@ -50,8 +50,18 @@ class User extends Authenticatable
     public function listings(): HasMany {
         return $this->hasMany(Listing::class, 'user_id');
     }
-}
 
+    //centralizzo i controlli delle policy
+    public function isOwner(Listing $listing): bool
+    {
+        return $this->id === $listing->user_id;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->is_admin;
+    }
+}
 
 
 
