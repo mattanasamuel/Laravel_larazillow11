@@ -12,10 +12,24 @@ class ListingController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $filters = $request->only([
+            'price_from', 'price_to', 'beds', 'baths', 'area_from', 'area_to'
+        ]);
+        $query = Listing::query();
+        if(!empty($filters['price_from'])) $query->where('price', '>', $filters['price_from']);
+        if(!empty($filters['price_to'])) $query->where('price', '>', $filters['price_to']);
+        if(!empty($filters['beds'])) $query->where('beds', '>', $filters['beds']);
+        if(!empty($filters['baths'])) $query->where('baths', '>', $filters['baths']);
+        if(!empty($filters['area_from'])) $query->where('area', '>', $filters['area_from']);
+        if(!empty($filters['area_to'])) $query->where('area', '>', $filters['area_to']);
+
+
         return inertia('Listing/Index',[
-            'listings' => Listing::orderByDesc('created_at')->paginate(10)
+            //passo le props
+            'filters' => $filters,
+            'listings' => $query->paginate(10)->withQueryString(), //il withquerystring applica i filtri a tutte le pagine
         ]);
     }
 
@@ -24,6 +38,7 @@ class ListingController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create');
         return inertia('Listing/Create');
     }
 
@@ -61,11 +76,10 @@ class ListingController extends Controller
      */
     public function show(Listing $listing)
     {
-
+        /*
         if(Auth::user()->cannot('view', $listing))
             abort(403);
-
-        Gate::authorize('view', Listing::class);
+        */
 
         return inertia('Listing/Show',[
             //'listings' => Listing::find($id)

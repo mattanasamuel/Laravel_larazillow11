@@ -32,12 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'type' => 'error'
                 ]);
             }
-            if($response->getStatusCode() === 500){
-                return redirect()->back()->with([
-                    'message' => 'si è verificato un errore',
-                    'type' => 'error'
-                ]);
-            }
+
             return $response;
         });
 

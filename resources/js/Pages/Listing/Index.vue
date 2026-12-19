@@ -1,5 +1,5 @@
 <template>
-    <Filters />
+    <Filters :filters="filters"/>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-4">
         <Listing v-for="listing in listings.data" :key="listing.id" :listing="listing"/> <!-- adatto per l'oggetto paginate -->
         <!-- ho spostato la grafica in un componente separato mantenendo l'iterazione nella pagina -->
@@ -16,5 +16,6 @@ import Filters from '@/Pages/Listing/Index/Components/Filters.vue';
 
 defineProps({
     listings: Object,
+    filters: Object
 })
 </script>

@@ -36,8 +36,13 @@ const banner = computed(
     }))
 
 const user = computed(() => page.props.user);
+
+const canGoBack = window.history.length > 1;
+
+const goBack = () => {
+    window.history.back();
+}
+
+const goHome = () => get
+
 </script>
-
-
-
-

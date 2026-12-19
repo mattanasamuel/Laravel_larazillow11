@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\Listing;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Auth;
 
 class ListingPolicy
 {
@@ -19,7 +19,7 @@ class ListingPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Listing $listing): bool
+    public function view(): bool
     {
         return true;
     }
@@ -29,7 +29,8 @@ class ListingPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+        return Auth::user() != null; //anche se è ridondante, perché ho già il middleware
+        //return true;
     }
 
     /**
